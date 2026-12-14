@@ -329,7 +329,7 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
             <div class="bar" id="flatsBar"><span id="flatsFill"></span></div>
             <span class="time" id="flatsTime">0:00</span>
           </div>
-          <audio id="flatsAudio" src="media/the-flats.mp3" preload="metadata"></audio>
+          <audio id="flatsAudio" src="media/the-flats.mp3" preload="auto"></audio>
           <div class="btns" id="flatsLinks"></div>
         </div>
       </div>
@@ -447,7 +447,15 @@ $("#musicLinks").innerHTML = CONFIG.music.filter(m => m.link).map(m => `<a class
   const fmt = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
   const show = () => { fill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%";
     tm.textContent = fmt(au.currentTime) + (au.duration ? " / " + fmt(au.duration) : ""); };
-  btn.addEventListener("click", e => { e.stopPropagation(); au.paused ? au.play() : au.pause(); });
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    if (!au.paused) { au.pause(); return; }
+    tm.textContent = "Loading…";
+    const p = au.play(); if (p && p.catch) p.catch(() => { tm.textContent = "Tap play again"; });
+  });
+  au.addEventListener("waiting", () => { tm.textContent = "Loading…"; });
+  au.addEventListener("playing", show);
+  au.addEventListener("error", () => { tm.textContent = "Couldn’t load the song"; });
   au.addEventListener("play", () => { icon.setAttribute("d", "M6 5h4v14H6zM14 5h4v14h-4z"); btn.setAttribute("aria-label", "Pause The Flats"); window.__amb && window.__amb.duck(); });
   au.addEventListener("pause", () => { icon.setAttribute("d", "M8 5v14l11-7z"); btn.setAttribute("aria-label", "Play The Flats"); window.__amb && window.__amb.unduck(); });
   au.addEventListener("timeupdate", show); au.addEventListener("loadedmetadata", show);
@@ -609,7 +617,7 @@ if (CONFIG.photos && CONFIG.photos.length) {
   }
   let ducked = false;
   window.__amb = {
-    duck() { ducked = true; if (A && on) { const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + 2); } },
+    duck() { ducked = true; if (A && on) { const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(.15, t + 2); } },
     unduck() { ducked = false; if (A && on) { const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(.9, t + 5); } }
   };
   btn.addEventListener("click", e => { e.stopPropagation(); muted = on; on ? stop() : start(); });
