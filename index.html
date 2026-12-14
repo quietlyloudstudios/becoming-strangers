@@ -29,7 +29,7 @@
   --night:#000; --night-2:#161c3a; --dusk:#3b3466; --ember:#f0a35a; --ember-soft:#f6c48f;
   --cream:#f3ead8; --cream-dim:#cfc6b4; --ink:#1b1a1f; --line:rgba(243,234,216,.16);
   --serif:"EB Garamond",Georgia,"Times New Roman",serif; --display:"Cormorant","EB Garamond",Georgia,serif;
-  --wrap:min(1080px,92vw);
+  --wrap:min(1080px,88vw);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -67,16 +67,15 @@ img{max-width:100%;height:auto;display:block}
 .studio .home{display:flex;align-items:center;gap:.6rem}
 .studio .home img{height:22px;width:auto}
 @media (max-width:860px){.studio nav a:not(.cta){display:none}}
-@media (max-width:420px){.studio .wrap{letter-spacing:.14em}.studio nav{gap:.8rem}.snd span{display:none}}
+@media (max-width:420px){.studio .wrap{letter-spacing:.12em;font-size:.7rem}.studio nav{gap:.7rem}.snd span{display:none}.snd{padding:.45rem .6rem}}
 
 /* hero */
-.hero{min-height:calc(100svh - 48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(2rem,6vh,5rem) 0}
-.cover{position:relative;justify-self:center;width:min(100%,400px);transform:perspective(1400px) rotateY(-8deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.cover:hover{transform:perspective(1400px) rotateY(0)}
+.hero{min-height:min(calc(100svh - 48px),860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(2rem,6vh,5rem) 0}
+.cover{position:relative;justify-self:center;width:min(100%,380px)}
 .cover img{border-radius:2px 4px 4px 2px;box-shadow:-1px 0 0 rgba(255,255,255,.08) inset,0 30px 60px -10px rgba(0,0,0,.7),0 0 80px rgba(240,163,90,.12)}
 .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(0,0,0,.25),transparent);border-radius:2px 0 0 2px;z-index:1}
 .kicker{font:500 .8rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--ember-soft);margin:0 0 1.4rem}
-h1{font:500 clamp(2.8rem,7vw,5.4rem)/.95 var(--display);letter-spacing:.12em;text-transform:uppercase;margin:0 0 .6rem}
+h1{font:500 clamp(2.4rem,4.8vw,4.8rem)/.98 var(--display);letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}
 .byline{font:italic 1.35rem/1.3 var(--display);color:var(--cream-dim);margin:0 0 2rem}
 .tagline{font:italic 500 clamp(1.3rem,2.4vw,1.65rem)/1.45 var(--display);margin:0 0 2.2rem;padding-left:1.2rem;border-left:1px solid var(--ember)}
 .tagline span{display:block}
@@ -86,16 +85,15 @@ h1{font:500 clamp(2.8rem,7vw,5.4rem)/.95 var(--display);letter-spacing:.12em;tex
 .btn.primary{background:var(--ember);border-color:var(--ember);color:var(--night)}
 .btn.primary:hover{background:var(--ember-soft);border-color:var(--ember-soft)}
 .release{margin-top:1.6rem;font-size:.95rem;color:var(--cream-dim)}
-@media (max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.cover{width:min(62vw,260px);transform:none}.tagline{border:0;padding:0}.btns{justify-content:center}}
+@media (max-width:960px){.hero{grid-template-columns:1fr;text-align:center;min-height:0}.cover{width:min(62vw,280px)}h1{font-size:clamp(2.2rem,9vw,4.4rem)}.tagline{border:0;padding:0}.btns{justify-content:center}}
 
 /* sections */
 section{padding:clamp(4rem,10vh,7rem) 0;border-top:1px solid var(--line)}
 .label{font:500 .78rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--ember-soft);margin:0 0 1.6rem;text-align:center}
 .narrow{max-width:40rem;margin:0 auto}
-.hook i{font-style:normal;color:#f7dcb4}
-.hook p{font-size:clamp(1.2rem,2vw,1.4rem);line-height:1.65;margin:0 0 1.2rem}
 
 
+.note i{font-style:normal;color:#f7dcb4}
 .note p{font-size:clamp(1.1rem,1.8vw,1.25rem);margin:0 0 1.1rem;color:var(--cream)}
 .note p.ask{font:italic 500 clamp(1.5rem,3vw,2rem)/1.35 var(--display);margin-bottom:1.6rem}
 .note p.label{font:500 .78rem/1 var(--serif);color:var(--ember-soft);margin:0 0 1.6rem}
@@ -140,6 +138,25 @@ section{padding:clamp(4rem,10vh,7rem) 0;border-top:1px solid var(--line)}
 @media (max-width:640px){.author .grid{grid-template-columns:1fr}.author img{max-width:200px}}
 
 
+
+/* listen */
+.single{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(1.5rem,5vw,3.5rem);align-items:center;max-width:56rem;margin:0 auto}
+.single img{border-radius:3px;box-shadow:0 24px 60px -18px rgba(0,0,0,.8)}
+.single .kick{font:500 .78rem/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--ember-soft);margin:0 0 .9rem}
+.single h2{font:500 clamp(2.2rem,5vw,3.4rem)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 .3rem}
+.single .sub{font:italic 1.2rem/1.3 var(--display);color:var(--cream-dim);margin:0 0 1.2rem}
+.single .blurb{margin:0 0 1.6rem;color:var(--cream)}
+.player{display:flex;align-items:center;gap:1rem;margin:0 0 1.6rem}
+.player button{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--ember);color:var(--night);display:grid;place-items:center;cursor:pointer}
+.player button:hover{background:var(--ember-soft)}
+.player button:focus-visible,.bar:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.player svg{width:24px;height:24px;fill:currentColor}
+.bar{flex:1;height:4px;background:rgba(243,234,216,.18);border-radius:2px;cursor:pointer;position:relative}
+.bar span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cream);border-radius:2px}
+.time{font-size:.9rem;color:var(--cream-dim);font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
+.more{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:3rem}
+@media (max-width:700px){.single{grid-template-columns:1fr;text-align:center}.single img{max-width:300px;margin:0 auto}.player{max-width:420px;margin-inline:auto}.single .btns{justify-content:center}}
+
 /* signup */
 .signup form{display:flex;gap:.6rem;max-width:30rem;margin:0 auto;flex-wrap:wrap;justify-content:center}
 .signup input{flex:1 1 16rem;padding:.85rem 1.2rem;border-radius:999px;border:1px solid var(--line);background:rgba(243,234,216,.06);color:var(--cream);font:inherit;font-size:1rem}
@@ -157,7 +174,7 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
 
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}.cover{transform:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -168,9 +185,10 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
   <div class="wrap">
     <a class="home" id="studioHome" href="#"><img id="studioLogo" alt="" hidden><span>Quietly Loud Studios</span></a>
     <nav aria-label="Page">
-      <a href="#story">The story</a>
+      <a href="#about-book">The book</a>
       <a href="#excerpt">Read</a>
       <a href="#author">Author</a>
+      <a href="#listen">Listen</a>
       <a class="cta" href="#buy">Get the book</a>
       <button class="snd" id="snd" type="button" aria-pressed="false" title="Ambient sound: a hilltop at first light"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound on</span></button>
     </nav>
@@ -199,22 +217,14 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
     <div class="wrap narrow reveal">
       <p class="label">About the book</p>
       <p class="ask">What happens when the thing you want most is given to you?</p>
-      <p><em>Becoming Strangers</em> is a life story built on real ground: Papakura and Pahurehure, Manurewa and Middlemore, Conifer Grove, Panmure, and the hills behind Clevedon. The streets, the hospital, the hill in the dark at half past four. If you grew up out here, you’ll know your way around.</p>
+      <p><em>Becoming Strangers</em> is a <i>l</i>ife story built on r<i>e</i>al ground: Papakura and Pahurehure, Manurewa and M<i>i</i>ddlemore, Conifer Grove, Panmure, and the hills behind Clevedon. The stree<i>t</i>s, the hospital, the hill i<i>n</i> the dark at half past four. If you grew up out h<i>e</i>re, you’ll know you<i>r</i> way around.</p>
       <p>Woven together are the stories of two people.</p>
-      <p>Theo Marsh is a boy from the eastern edge of Auckland that nobody looks at twice, except his grandfather. Edwin is a scoutmaster with a few acres behind Clevedon and fifty years of reading the weather. He has no use for church buildings, says you can hear God better outside, and drags the boy up an old pā hill at half past four in the morning to watch the stars go out. Theo’s mother, Ruth, keeps the house going on a supermarket wage, and the winter it gets bad at school, a guitar comes down from the top of her wardrobe.</p>
+      <p>Theo Marsh is a quiet boy from the eastern edge of Auckland. His mother, Ruth, keeps the house going on a supermarket wage. His other best friend is his grandfather. Edwin is a scoutmaster with a few acres behind Clevedon and fifty years of reading the weather. He has no use for church buildings, says you can hear God better outside, and drags the boy up an old pā hill at half past four in the morning to watch the stars go out.</p>
       <p>Cara is a doctor at Middlemore who learned at ten years old to do her hoping quietly. Her sister Beth is loud enough for both of them. Her mother, Emma, keeps everything that matters wrapped up in arrangements.</p>
       <p>They meet at somebody else’s wedding, where he is the hired guitar and she is the only person in the room not listening. What follows is a love story with music running all through it: a song about a window, a back booth at Costa’s, a proposal in socks, a borrowed shack in the rain. Then the phone rings, and the whole country starts singing his song.</p>
     </div>
   </section>
 
-  <section id="story" class="hook">
-    <div class="wrap narrow reveal">
-      <p class="label">The story</p>
-      <p>Every morning at ha<i>l</i>f past four, Theo Marsh st<i>e</i>ps outs<i>i</i>de and says thank you. It’s a habi<i>t</i> his grandfather gave him on a hill in the dark, along with the stars.</p>
-      <p>Cara learned something different at ten years old, k<i>n</i>eeling on a chair at a window, watching the road for a truck that n<i>e</i>ver came.</p>
-      <p>He wants to be hea<i>r</i>d. She wants to be seen. For a while, in a little house in South Auckland, they have both. Then the whole country starts singing his song, and Theo finds out how far a man can travel from the one person who knows him all the way down.</p>
-    </div>
-  </section>
 
   <section class="quote">
     <div class="wrap reveal">
@@ -301,6 +311,29 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
   </section>
 
 
+  <section id="listen" class="listen">
+    <div class="wrap reveal">
+      <p class="label">Listen</p>
+      <div class="single">
+        <img src="media/the-flats-cover.jpg" width="800" height="800" alt="The Flats by Ben Ruegg: looking down from a hilltop over dark farmland at first light.">
+        <div>
+          <p class="kick" id="flatsWhen"></p>
+          <h2>The Flats</h2>
+          <p class="sub">Ben Ruegg</p>
+          <p class="blurb">A song from inside the story: what Theo feels at the top of the hill with his grandfather, before the sun comes up.</p>
+          <div class="player">
+            <button type="button" id="flatsPlay" aria-label="Play The Flats"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="flatsIcon" d="M8 5v14l11-7z"/></svg></button>
+            <div class="bar" id="flatsBar"><span id="flatsFill"></span></div>
+            <span class="time" id="flatsTime">0:00</span>
+          </div>
+          <audio id="flatsAudio" src="media/the-flats.mp3" preload="metadata"></audio>
+          <div class="btns" id="flatsLinks"></div>
+        </div>
+      </div>
+      <div class="more" id="musicLinks"></div>
+    </div>
+  </section>
+
   <section class="signup" id="signup" hidden>
     <div class="wrap reveal">
       <p class="label">Stay in the loop</p>
@@ -339,6 +372,16 @@ const CONFIG = {
     { name: "Paperback", meta: "6 × 9 in · 370 pages", isbn: "978-0-473-80321-6", link: "", label: "Buy on Lulu" },
     { name: "EPUB",      meta: "Apple Books, Kobo, Google Play", isbn: "978-0-473-80322-3", link: "", label: "Buy the ebook" },
     { name: "Kindle",    meta: "Amazon Kindle", isbn: "978-0-473-80323-0", link: "", label: "Buy on Kindle" }
+  ],
+  flats: {
+    released: "Out Friday 18 December",   // after release: "Out now"
+    spotify: "",                           // paste the Spotify link when it's live
+    apple: "",                             // Apple Music link (optional)
+    bandcamp: ""                           // Bandcamp link (optional)
+  },
+  music: [
+    { label: "This Chaotic Sea", link: "" },                       // album link (Spotify / Bandcamp)
+    { label: "Channeled", link: "https://www.channelednz.com/" }
   ],
   authorPhoto: "",                    // e.g. "media/ben.jpg" (portrait, about 4:5)
   socials: [
@@ -386,6 +429,26 @@ $("#readMore").addEventListener("click", () => $("#page").classList.add("open"))
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* ---------- Listen: The Flats + other music ---------- */
+$("#flatsWhen").textContent = CONFIG.flats.released || "";
+const fl = [["Spotify", CONFIG.flats.spotify], ["Apple Music", CONFIG.flats.apple], ["Bandcamp", CONFIG.flats.bandcamp]].filter(x => x[1]);
+$("#flatsLinks").innerHTML = fl.map(([l, u]) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("");
+$("#musicLinks").innerHTML = CONFIG.music.filter(m => m.link).map(m => `<a class="btn" href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.label)}</a>`).join("");
+{
+  const au = $("#flatsAudio"), btn = $("#flatsPlay"), icon = $("#flatsIcon"), bar = $("#flatsBar"), fill = $("#flatsFill"), tm = $("#flatsTime");
+  const fmt = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+  const show = () => { fill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%";
+    tm.textContent = fmt(au.currentTime) + (au.duration ? " / " + fmt(au.duration) : ""); };
+  btn.addEventListener("click", e => { e.stopPropagation(); au.paused ? au.play() : au.pause(); });
+  au.addEventListener("play", () => { icon.setAttribute("d", "M6 5h4v14H6zM14 5h4v14h-4z"); btn.setAttribute("aria-label", "Pause The Flats"); window.__amb && window.__amb.duck(); });
+  au.addEventListener("pause", () => { icon.setAttribute("d", "M8 5v14l11-7z"); btn.setAttribute("aria-label", "Play The Flats"); window.__amb && window.__amb.unduck(); });
+  au.addEventListener("timeupdate", show); au.addEventListener("loadedmetadata", show);
+  au.addEventListener("ended", () => { au.currentTime = 0; show(); });
+  bar.tabIndex = 0; bar.setAttribute("role", "slider"); bar.setAttribute("aria-label", "Seek");
+  bar.addEventListener("click", e => { e.stopPropagation(); const r = bar.getBoundingClientRect(); if (au.duration) au.currentTime = (e.clientX - r.left) / r.width * au.duration; });
+  bar.addEventListener("keydown", e => { if (e.key === "ArrowRight") au.currentTime += 5; if (e.key === "ArrowLeft") au.currentTime -= 5; });
+}
 
 /* ---------- photos behind the page ---------- */
 if (CONFIG.photos && CONFIG.photos.length) {
@@ -529,7 +592,7 @@ if (CONFIG.photos && CONFIG.photos.length) {
     if (!A) build();
     const r = A.resume(); if (r && r.catch) r.catch(() => {}); on = true;
     const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t);
-    master.gain.linearRampToValueAtTime(.12, t + 4); master.gain.linearRampToValueAtTime(.9, t + 15);   // a slow dawn: barely there, then rising over ~15 s
+    if (!ducked) { master.gain.linearRampToValueAtTime(.12, t + 4); master.gain.linearRampToValueAtTime(.9, t + 15); }   // a slow dawn: barely there, then rising over ~15 s
     btn.setAttribute("aria-pressed", "true"); btn.querySelector("span").textContent = "Sound on";
   }
   function stop() {
@@ -537,6 +600,11 @@ if (CONFIG.photos && CONFIG.photos.length) {
     const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + 2.5);
     setTimeout(() => { if (!on) A.suspend(); }, 2800);
   }
+  let ducked = false;
+  window.__amb = {
+    duck() { ducked = true; if (A && on) { const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(0, t + 2); } },
+    unduck() { ducked = false; if (A && on) { const t = A.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(.9, t + 5); } }
+  };
   btn.addEventListener("click", e => { e.stopPropagation(); muted = on; on ? stop() : start(); });
   // Comes in on its own. Browsers only allow sound after the visitor's first touch, click or key,
   // so try straight away, and if the browser holds it back, start on that first interaction.
