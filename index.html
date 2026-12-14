@@ -154,7 +154,10 @@ section{padding:clamp(4rem,10vh,7rem) 0;border-top:1px solid var(--line)}
 .bar{flex:1;height:4px;background:rgba(243,234,216,.18);border-radius:2px;cursor:pointer;position:relative}
 .bar span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cream);border-radius:2px}
 .time{font-size:.9rem;color:var(--cream-dim);font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
-.more{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:3rem}
+.album{max-width:38rem;margin:4rem auto 0;text-align:center}
+.album p:not(.label){font:italic 500 clamp(1.2rem,2.2vw,1.45rem)/1.5 var(--display);margin:0;color:var(--cream)}
+.album p em{font-style:normal}
+.more{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.8rem}
 @media (max-width:700px){.single{grid-template-columns:1fr;text-align:center}.single img{max-width:300px;margin:0 auto}.player{max-width:420px;margin-inline:auto}.single .btns{justify-content:center}}
 
 /* signup */
@@ -303,7 +306,7 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
           <h2>Benjamin Alan Ruegg</h2>
           <p>Benjamin Alan Ruegg was born in England and came to New Zealand at three years old. He grew up in South Auckland, and picked up a guitar at around ten and has not put it down since.</p>
           <p>After six years in telecommunications he left to study popular music at the University of Auckland, then trained as a secondary teacher. He has been teaching music in Auckland schools since 2013.</p>
-          <p>Alongside teaching, he has spent more than two decades writing, recording and performing: first with Anything But Federal, then with his band Channeled, and most recently on his debut solo album, <em>This Chaotic Sea</em>.</p>
+          <p>Alongside teaching, he has spent more than two decades writing, recording and performing: first with Anything But Federal, and since then with his band Channeled and on his debut solo album, <em>This Chaotic Sea</em>: a record about grief, and about finding what still holds when the water won’t settle.</p>
           <p><em>Becoming Strangers</em> is his first novel. The story has been developing since 2021.</p>
         </div>
       </div>
@@ -329,6 +332,10 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
           <audio id="flatsAudio" src="media/the-flats.mp3" preload="metadata"></audio>
           <div class="btns" id="flatsLinks"></div>
         </div>
+      </div>
+      <div class="album">
+        <p class="label">Also by Ben</p>
+        <p><em>This Chaotic Sea</em>, his debut solo album, is a record about grief, and about finding what still holds when the water won’t settle.</p>
       </div>
       <div class="more" id="musicLinks"></div>
     </div>
