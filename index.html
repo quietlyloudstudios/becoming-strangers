@@ -473,12 +473,14 @@ if (CONFIG.photos && CONFIG.photos.length) {
 }
 
 /* ---------- background music: The Flats ----------
-   The song is the only sound on the page. It starts by itself and fades in; browsers only allow
+   The song is the only sound on the page. It starts by itself at 50% volume; browsers only allow
    sound after the visitor's first click, tap or key, so if it's held back it starts then.
    The top-bar button and the Listen play button control the same song. */
 {
   const au = $("#flatsAudio"), top = $("#snd"), label = top.querySelector("span");
   au.loop = true;
+  const VOL = .5;                                   // default page volume: 50%
+  au.volume = VOL;
   let muted = false, fadeT = null;
   const fade = (to, ms, done) => {
     clearInterval(fadeT); const from = au.volume, t0 = performance.now();
@@ -486,8 +488,8 @@ if (CONFIG.photos && CONFIG.photos.length) {
       au.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); done && done(); } }, 50);
   };
   window.__music = {
-    start() { muted = false; if (!au.paused) { fade(1, 1500); return; }
-      au.volume = 0; const p = au.play(); if (p && p.catch) p.catch(() => {}); fade(1, 8000); },
+    start() { muted = false; clearInterval(fadeT); au.volume = VOL;          // the song has its own fade-in, so no extra fade here
+      if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } },
     stop() { muted = true; fade(0, 1500, () => au.pause()); },
     get muted() { return muted; }
   };
@@ -496,7 +498,7 @@ if (CONFIG.photos && CONFIG.photos.length) {
   top.addEventListener("click", e => { e.stopPropagation(); au.paused || muted ? window.__music.start() : window.__music.stop(); });
   const wake = () => { if (!muted && au.paused) window.__music.start(); };
   window.__music.start();
-  ["pointerdown", "touchend", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
+  ["pointerdown", "touchend", "click", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
   let wasOn = false;
   document.addEventListener("visibilitychange", () => { if (document.hidden) { wasOn = !au.paused; au.pause(); } else if (wasOn && !muted) au.play().catch(() => {}); });
   sync();
