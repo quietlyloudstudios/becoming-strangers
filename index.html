@@ -163,8 +163,6 @@ section{padding:clamp(4rem,10vh,7rem) 0;border-top:1px solid var(--line)}
 .tracks li{counter-increment:t;display:flex;align-items:baseline;gap:.9rem;padding:.42rem 0;border-bottom:1px solid var(--line);color:var(--cream-dim)}
 .tracks li::before{content:counter(t);min-width:1.4rem;text-align:right;color:var(--ember);font-variant-numeric:tabular-nums}
 .tracks small{font-size:.85em;opacity:.7;margin-left:.2rem}
-.tracks .hl{color:var(--cream);font:italic 500 1.2rem/1.4 var(--display)}
-.tracks .hl span{margin-left:auto;font:500 .68rem/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
 @media (max-width:700px){.single{grid-template-columns:1fr;text-align:center}.single img{max-width:300px;margin:0 auto}.player{max-width:420px;margin-inline:auto}.single .btns{justify-content:center}}
 
 /* signup */
@@ -178,6 +176,17 @@ footer{border-top:1px solid var(--line);padding:3rem 0 4rem;text-align:center;fo
 footer .studio-mark{font:500 .8rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:1rem;color:var(--cream)}
 footer a{color:var(--cream-dim)}
 footer .links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.seealso{margin:2.2rem auto 1.8rem;text-align:center}
+.seealso p{font:500 .72rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin:0 0 1.2rem}
+.seealso div{display:flex;justify-content:center;align-items:flex-end;gap:3rem}
+.seealso a{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-decoration:none;color:var(--cream-dim);opacity:.8;transition:opacity .2s}
+.seealso a:hover,.seealso a:focus-visible{opacity:1;color:var(--cream)}
+.seealso img{height:72px;width:auto}
+.seealso span{font:500 .78rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.review{margin:2.4rem auto 0;max-width:30rem;text-align:center}
+.review blockquote{margin:0;font:italic 500 clamp(1.2rem,2.2vw,1.45rem)/1.45 var(--display);color:var(--cream)}
+.review figcaption{margin-top:.7rem;font-size:.9rem;color:var(--cream-dim)}
+.benpage{text-align:center;margin:1.6rem 0 0;font-size:.95rem}
 
 .sample-note{display:none}
 body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-index:50;background:var(--ember);color:var(--night);font:500 .75rem/1.3 var(--serif);padding:.6rem .9rem;border-radius:6px;max-width:15rem}
@@ -345,7 +354,7 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
         <img class="tcs" src="media/this-chaotic-sea.jpg" width="640" height="640" alt="This Chaotic Sea album cover: a broken circle of ocean water and rock on black, with the BR logo" loading="lazy">
         <p><em>This Chaotic Sea</em>, his debut solo album, is a record about grief, and about finding what still holds when the water won’t settle.</p>
         <ol class="tracks">
-          <li class="hl">Encounter <span>Start here</span></li>
+          <li>Encounter</li>
           <li>This Chaotic Sea</li>
           <li>Run And Hide <small>feat. Lost Vessels</small></li>
           <li>Becoming Strangers <small>feat. Jenni Smith</small></li>
@@ -359,6 +368,11 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
         </ol>
       </div>
       <div class="more" id="musicLinks"></div>
+      <figure class="review">
+        <blockquote>“Make no mistake, this is a highly personal release.”</blockquote>
+        <figcaption>Steve Shyu, Muzic.NZ · <a href="https://muzic.nz/reviews/album-review-this-chaotic-sea/" target="_blank" rel="noopener">Read the review</a></figcaption>
+      </figure>
+      <p class="benpage"><a href="https://benruegg.quietlyloudstudios.com/">More on Ben’s music page</a></p>
     </div>
   </section>
 
@@ -380,6 +394,13 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
   <div class="wrap">
     <a class="studio-mark" id="footerHome" href="#">A Quietly Loud Studios release</a>
     <div class="links" id="socials"></div>
+    <div class="seealso">
+      <p>See also</p>
+      <div>
+        <a href="https://channelednz.com/"><img src="media/channeled-logo.png" width="52" height="96" alt=""><span>Channeled</span></a>
+        <a href="https://benruegg.quietlyloudstudios.com/"><img src="media/br-logo.png" width="96" height="96" alt=""><span>Ben Ruegg</span></a>
+      </div>
+    </div>
     <p>© 2026 Benjamin Alan Ruegg. Published by Quietly Loud Studios, Auckland, New Zealand.</p>
   </div>
 </footer>

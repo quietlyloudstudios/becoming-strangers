@@ -9,3 +9,4 @@
 - Ben's working rule: show proposed changes as numbered WAS/NOW items and wait for "lock" before changing book text.
 - The "About the book" section has seven single letters in <i> tags (styled as a faint warm tint, not italic) that spell LEITNER. It is deliberate and hidden: keep them, and never remove or "fix" them.
 - Listen section: The Flats (single, out Fri 18 Dec 2026). Streaming links go in CONFIG.flats; other music in CONFIG.music.
+- "Also by Ben" (This Chaotic Sea): cover, plain track listing (no "Start here"), Spotify/Apple Music/YouTube Music/Instagram buttons, the Muzic.NZ review quote and link, and a link to benruegg.quietlyloudstudios.com. Channeled is linked only from the footer's "See also" logos (Channeled and Ben Ruegg), bottom centre.
