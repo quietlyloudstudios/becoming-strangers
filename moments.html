@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moments — Benjamin Alan Ruegg | Becoming Strangers</title>
+<meta name="description" content="Photographs from the life of Benjamin Alan Ruegg, author of Becoming Strangers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://book.quietlyloudstudios.com/moments.html">
+<link rel="canonical" href="https://book.quietlyloudstudios.com/moments.html">
+<meta property="og:title" content="Moments — Benjamin Alan Ruegg">
+<meta property="og:description" content="Photographs from the life of the author of Becoming Strangers.">
+<meta property="og:image" content="https://book.quietlyloudstudios.com/media/og-image.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="media/favicon.png">
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/CormorantGaramond_500Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(fonts/CormorantGaramond_500Medium_Italic.ttf);font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond_400Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond_400Regular_Italic.ttf);font-weight:400;font-style:italic;font-display:swap}
+
+:root{
+  --night:#000; --ember:#f0a35a; --ember-soft:#f6c48f;
+  --cream:#f3ead8; --cream-dim:#cfc6b4; --line:rgba(243,234,216,.16);
+  --serif:"EB Garamond",Georgia,"Times New Roman",serif; --display:"Cormorant","EB Garamond",Georgia,serif;
+  --wrap:min(1080px,88vw);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font:400 1.125rem/1.7 var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--ember-soft);text-underline-offset:3px}
+a:hover{color:var(--cream)}
+img{max-width:100%;height:auto;display:block}
+[hidden]{display:none!important}
+::selection{background:var(--ember);color:var(--night)}
+.wrap{width:var(--wrap);margin:0 auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--cream);color:var(--night);padding:.5rem 1rem;z-index:99}
+
+/* sound toggle */
+.snd{display:inline-flex;align-items:center;gap:.55rem;background:none;border:1px solid var(--line);color:var(--cream-dim);border-radius:999px;padding:.45rem .9rem;font:500 .72rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.snd:hover,.snd[aria-pressed=true]{color:var(--cream);border-color:var(--cream-dim)}
+.snd i{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
+.snd i b{width:2px;background:currentColor;height:3px;transition:height .3s}
+.snd[aria-pressed=true] i b{animation:eq 1.6s ease-in-out infinite}
+.snd i b:nth-child(2){animation-delay:.3s}.snd i b:nth-child(3){animation-delay:.6s}
+@keyframes eq{0%,100%{height:3px}50%{height:11px}}
+
+/* studio bar */
+.studio{position:sticky;top:0;z-index:10;backdrop-filter:blur(8px);background:rgba(0,0,0,.78);border-bottom:1px solid var(--line)}
+.studio .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;font:500 .78rem/1 var(--serif);letter-spacing:.22em;text-transform:uppercase}
+.studio a,.studio .snd{color:var(--cream-dim);text-decoration:none;white-space:nowrap}
+.studio a:hover{color:var(--cream)}
+.studio nav{display:flex;gap:1.4rem;align-items:center}
+.studio .home{display:flex;align-items:center;gap:.6rem}
+@media (max-width:860px){.studio nav a:not(.cta){display:none}}
+@media (max-width:420px){.studio .wrap{letter-spacing:.12em;font-size:.7rem}.studio nav{gap:.7rem}.snd span{display:none}.snd{padding:.45rem .6rem}}
+
+.label{font:500 .78rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--ember-soft);margin:0 0 1.6rem;text-align:center}
+
+/* intro */
+.intro{text-align:center;padding:clamp(4rem,12vh,8rem) 0 clamp(2rem,6vh,4rem)}
+.intro h1{font:500 clamp(2.4rem,6vw,4.4rem)/1 var(--display);letter-spacing:.14em;text-transform:uppercase;margin:0 0 1.2rem}
+.intro p.sub{font:italic 500 clamp(1.2rem,2.4vw,1.5rem)/1.45 var(--display);color:var(--cream-dim);margin:0 auto;max-width:32rem}
+.intro .star{display:block;color:var(--ember);font-size:.9rem;margin:2rem 0 0}
+
+/* moments */
+.moments{list-style:none;margin:0 auto;padding:0 0 clamp(3rem,8vh,6rem);max-width:58rem}
+.moment{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding:clamp(2.5rem,7vh,4.5rem) 0;border-top:1px solid var(--line)}
+.moment:first-child{border-top:0}
+.moment:nth-child(even) .frame{order:2}
+.frame{margin:0;padding:clamp(8px,1.2vw,14px);background:#0c0b0a;border:1px solid rgba(243,234,216,.12);box-shadow:0 30px 60px -24px rgba(0,0,0,.9),0 0 60px rgba(240,163,90,.05)}
+.frame img{width:100%;object-fit:cover;filter:saturate(.9) contrast(1.02)}
+.frame.l img{aspect-ratio:4/3}
+.frame.p{max-width:24rem;justify-self:center;width:100%}
+.frame.p img{aspect-ratio:4/5}
+.frame.n{max-width:24rem;justify-self:center;width:100%}
+.moment .text{max-width:24rem}
+.moment:nth-child(even) .text{justify-self:end}
+.num{font:500 .74rem/1 var(--serif);letter-spacing:.3em;color:var(--ember);margin:0 0 1rem;font-variant-numeric:tabular-nums}
+.moment h2{font:500 clamp(1.6rem,2.8vw,2.1rem)/1.15 var(--display);margin:0 0 .8rem}
+.moment p{margin:0;color:var(--cream-dim)}
+.moment blockquote{margin:0;font:italic 500 1.3rem/1.45 var(--display);color:var(--cream)}
+.moment blockquote+p{margin-top:.6rem;font-size:.95rem}
+@media (max-width:760px){
+  .moment{grid-template-columns:1fr;gap:1.4rem}
+  .moment:nth-child(even) .frame{order:0}
+  .moment .text,.moment:nth-child(even) .text{justify-self:start;max-width:none}
+}
+
+.back{text-align:center;padding:clamp(3rem,8vh,5rem) 0;border-top:1px solid var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border:1px solid var(--cream);color:var(--cream);text-decoration:none;font:500 .82rem/1 var(--serif);letter-spacing:.18em;text-transform:uppercase;border-radius:999px;transition:background .25s,color .25s}
+.btn:hover{background:var(--cream);color:var(--night)}
+.btn.primary{background:var(--ember);border-color:var(--ember);color:var(--night)}
+.btn.primary:hover{background:var(--ember-soft);border-color:var(--ember-soft)}
+
+footer{border-top:1px solid var(--line);padding:3rem 0 4rem;text-align:center;font-size:.9rem;color:var(--cream-dim)}
+footer .studio-mark{font:500 .8rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:1rem;color:var(--cream);text-decoration:none}
+footer a{color:var(--cream-dim)}
+footer .links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap;margin:1rem 0}
+.seealso{margin:2.2rem auto 1.8rem;text-align:center}
+.seealso p{font:500 .72rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin:0 0 1.2rem}
+.seealso div{display:flex;justify-content:center;align-items:flex-end;gap:3rem}
+.seealso a{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-decoration:none;color:var(--cream-dim);opacity:.8;transition:opacity .2s}
+.seealso a:hover,.seealso a:focus-visible{opacity:1;color:var(--cream)}
+.seealso img{height:72px;width:auto}
+.seealso span{font:500 .78rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="studio">
+  <div class="wrap">
+    <a class="home" href="https://quietlyloudstudios.com/"><span>Quietly Loud Studios</span></a>
+    <nav aria-label="Site">
+      <a href="index.html#about-book">The book</a>
+      <a href="index.html#excerpt">Read</a>
+      <a href="index.html#author">Author</a>
+      <a href="index.html#listen">Listen</a>
+      <a class="cta" href="index.html#buy">Get the book</a>
+      <button class="snd" id="snd" type="button" aria-pressed="false" title="The Flats, by Ben Ruegg"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Sound on</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap intro reveal">
+    <p class="label">About the author</p>
+    <h1>Moments</h1>
+    <p class="sub">Photographs from the life of Benjamin Alan Ruegg.</p>
+    <span class="star" aria-hidden="true">✦</span>
+  </div>
+
+  <ol class="wrap moments">
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/childhood.jpg" width="1182" height="664" alt="A small boy in a patterned jumper standing on a path, in an old faded print." loading="lazy"></figure>
+      <div class="text"><p class="num">01</p><h2>England</h2><p>Born in England. He came to New Zealand at three years old.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame p"><img src="media/moments/school.jpg" width="768" height="1024" alt="School portrait of a boy of about twelve in a navy jersey with a red collar." loading="lazy"></figure>
+      <div class="text"><p class="num">02</p><h2>South Auckland</h2><p>School photo, about twelve. The guitar had already arrived, at around ten.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/first-setup.jpg" width="880" height="661" alt="A teenage Ben at a desk with a beige computer, monitor and speakers." loading="lazy"></figure>
+      <div class="text"><p class="num">03</p><h2>The first setup</h2><blockquote>“My first recording setup was the OG. Creative Labs sound card and all.”</blockquote><p>Ben</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame n"><img src="media/moments/quietly-loud-cd.jpg" width="1050" height="1400" alt="A gold burned CD with a handwritten track list and the words Quietly Loud." loading="lazy"></figure>
+      <div class="text"><p class="num">04</p><h2>Quietly Loud</h2><p>A burned CD, the track list written by hand.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/mbox.jpg" width="1024" height="768" alt="A boxed Digidesign Mbox 2 Factory audio interface on a desk." loading="lazy"></figure>
+      <div class="text"><p class="num">05</p><h2>Mbox 2</h2><p>Still in the box.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/harvey-norman.jpg" width="540" height="360" alt="Ben in a work shirt and tie on a shop floor." loading="lazy"></figure>
+      <div class="text"><p class="num">06</p><h2>Harvey Norman</h2><p>Shirt, tie, name badge.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/corner-desk.jpg" width="1224" height="918" alt="A corner desk with a keyboard, monitor and guitar amp, and a gig poster on the wall." loading="lazy"></figure>
+      <div class="text"><p class="num">07</p><h2>The corner desk</h2><p>A bedroom studio. On the wall, a poster for an EP release party in the Galatos basement.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/classroom.jpg" width="480" height="360" alt="An empty school music classroom." loading="lazy"></figure>
+      <div class="text"><p class="num">08</p><h2>The classroom</h2><p>Teaching music in Auckland schools since 2013.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/studio.jpg" width="1400" height="1050" alt="A home studio with studio monitors, a keyboard, and shelves full of board games." loading="lazy"></figure>
+      <div class="text"><p class="num">09</p><h2>The studio</h2><p>Monitors, a keyboard, and shelves of board games.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/studio-night.jpg" width="480" height="360" alt="The same studio at night, lit purple." loading="lazy"></figure>
+      <div class="text"><p class="num">10</p><h2>After dark</h2><p>The same room, late.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame l"><img src="media/moments/red-bike.jpg" width="480" height="360" alt="A red bike parked on a footpath beside a park under a grey sky." loading="lazy"></figure>
+      <div class="text"><p class="num">11</p><h2>The red bike</h2><p>Many of the songs on <em>This Chaotic Sea</em> took shape on rides.</p></div>
+    </li>
+    <li class="moment reveal">
+      <figure class="frame n"><img src="media/moments/album-launch.jpg" width="746" height="1054" alt="Poster for the This Chaotic Sea album launch at Hawkins Theatre, Papakura." loading="lazy"></figure>
+      <div class="text"><p class="num">12</p><h2><em>This Chaotic Sea</em></h2><p>The album launch, Hawkins Theatre, Papakura.</p></div>
+    </li>
+  </ol>
+
+  <div class="back">
+    <div class="wrap reveal">
+      <p class="label">Becoming Strangers</p>
+      <div class="btns">
+        <a class="btn primary" href="index.html#buy">Get the book</a>
+        <a class="btn" href="index.html#excerpt">Read a sample</a>
+      </div>
+    </div>
+  </div>
+  <audio id="flatsAudio" src="media/the-flats.mp3" preload="auto"></audio>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="studio-mark" href="https://quietlyloudstudios.com/">A Quietly Loud Studios release</a>
+    <div class="links"><a href="https://instagram.com/ben.ruegg" target="_blank" rel="noopener">Instagram</a></div>
+    <div class="seealso">
+      <p>See also</p>
+      <div>
+        <a href="https://channelednz.com/"><img src="media/channeled-logo.png" width="52" height="96" alt=""><span>Channeled</span></a>
+        <a href="https://benruegg.quietlyloudstudios.com/"><img src="media/br-logo.png" width="96" height="96" alt=""><span>Ben Ruegg</span></a>
+      </div>
+    </div>
+    <p>© 2026 Benjamin Alan Ruegg. Published by Quietly Loud Studios, Auckland, New Zealand.</p>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* background music: The Flats, same as the main page (50%, starts on first click if held back,
+   top-bar button mutes). Picks up where the main page left off. */
+{
+  const au = $("#flatsAudio"), top = $("#snd"), label = top.querySelector("span");
+  au.loop = true;
+  const VOL = .5;
+  au.volume = VOL;
+  let muted = false, fadeT = null;
+  try { const s = JSON.parse(sessionStorage.getItem("flats") || "null");
+        if (s) { muted = !!s.muted; if (s.t) au.addEventListener("loadedmetadata", () => { au.currentTime = s.t; }, { once: true }); } } catch {}
+  const fade = (to, ms, done) => {
+    clearInterval(fadeT); const from = au.volume, t0 = performance.now();
+    fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms);
+      au.volume = Math.max(0, Math.min(1, from + (to - from) * k)); if (k >= 1) { clearInterval(fadeT); done && done(); } }, 50);
+  };
+  const music = {
+    start() { muted = false; clearInterval(fadeT); au.volume = VOL;
+      if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(() => {}); } },
+    stop() { muted = true; fade(0, 1500, () => au.pause()); }
+  };
+  const sync = () => { const on = !au.paused; top.setAttribute("aria-pressed", on ? "true" : "false"); label.textContent = on ? "Sound on" : "Sound off"; };
+  au.addEventListener("play", sync); au.addEventListener("pause", sync);
+  top.addEventListener("click", e => { e.stopPropagation(); au.paused || muted ? music.start() : music.stop(); });
+  const wake = () => { if (!muted && au.paused) music.start(); };
+  if (!muted) music.start();
+  ["pointerdown", "touchend", "click", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
+  let wasOn = false;
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { wasOn = !au.paused; au.pause(); } else if (wasOn && !muted) au.play().catch(() => {}); });
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("flats", JSON.stringify({ t: au.currentTime, muted })); } catch {} });
+  sync();
+}
+</script>
+</body>
+</html>

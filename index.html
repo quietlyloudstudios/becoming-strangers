@@ -135,6 +135,7 @@ section{padding:clamp(4rem,10vh,7rem) 0;border-top:1px solid var(--line)}
 .author img{border-radius:4px;filter:saturate(.85)}
 .author h2{font:500 2.4rem/1.1 var(--display);margin:0 0 1.2rem}
 .author p{margin:0 0 1rem}
+.author p.moments-link{margin-top:1.8rem}
 @media (max-width:640px){.author .grid{grid-template-columns:1fr}.author img{max-width:200px}}
 
 
@@ -324,6 +325,7 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
           <p>After six years in telecommunications he left to study popular music at the University of Auckland, then trained as a secondary teacher. He has been teaching music in Auckland schools since 2013.</p>
           <p>Alongside teaching, he has spent more than two decades writing, recording and performing: first with Anything But Federal, and since then with his band Channeled and on his debut solo album, <em>This Chaotic Sea</em>: a record about grief, and about finding what still holds when the water won’t settle.</p>
           <p><em>Becoming Strangers</em> is his first novel. The story has been developing since 2021.</p>
+          <p class="moments-link"><a class="btn" href="moments.html">Moments in photographs</a></p>
         </div>
       </div>
     </div>
@@ -541,7 +543,10 @@ if (CONFIG.photos && CONFIG.photos.length) {
   au.addEventListener("play", sync); au.addEventListener("pause", sync);
   top.addEventListener("click", e => { e.stopPropagation(); au.paused || muted ? window.__music.start() : window.__music.stop(); });
   const wake = () => { if (!muted && au.paused) window.__music.start(); };
-  window.__music.start();
+  try { const s = JSON.parse(sessionStorage.getItem("flats") || "null");          // carry the song's place across pages
+        if (s) { muted = !!s.muted; if (s.t) au.addEventListener("loadedmetadata", () => { au.currentTime = s.t; }, { once: true }); } } catch {}
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("flats", JSON.stringify({ t: au.currentTime, muted })); } catch {} });
+  if (!muted) window.__music.start();
   ["pointerdown", "touchend", "click", "keydown"].forEach(ev => addEventListener(ev, wake, { passive: true }));
   let wasOn = false;
   document.addEventListener("visibilitychange", () => { if (document.hidden) { wasOn = !au.paused; au.pause(); } else if (wasOn && !muted) au.play().catch(() => {}); });
