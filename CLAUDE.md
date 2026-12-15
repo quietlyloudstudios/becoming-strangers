@@ -10,3 +10,4 @@
 - The "About the book" section has seven single letters in <i> tags (styled as a faint warm tint, not italic) that spell LEITNER. It is deliberate and hidden: keep them, and never remove or "fix" them.
 - Listen section: The Flats (single, out Fri 18 Dec 2026). Streaming links go in CONFIG.flats; other music in CONFIG.music.
 - "Also by Ben" (This Chaotic Sea): cover, plain track listing (no "Start here"), Spotify/Apple Music/YouTube Music/Instagram buttons, the Muzic.NZ review quote and link, and a link to benruegg.quietlyloudstudios.com. Channeled is linked only from the footer's "See also" logos (Channeled and Ben Ruegg), bottom centre.
+- The Flats blurb is locked: "A song from inside the story: where Theo and Cara find each other, and more than they came looking for." Never mention Nora (not announced yet) and never state God.
