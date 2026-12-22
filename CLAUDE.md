@@ -13,3 +13,4 @@
 - The Flats blurb is locked: "A song from inside the story: where Theo and Cara find each other, and more than they came looking for." Never mention Nora (not announced yet) and never state God.
 - `moments.html` is the "Moments" page: photos from Ben's life, linked from the About the author section. Captions stay plain and factual, never explaining how a photo ties to the book. Don't publish photos showing other people, students or magazine covers without Ben's OK. Photos live in media/moments, resized and with metadata stripped.
 - About the author photo (CONFIG.authorPhoto, media/ben.jpg): Ben at the Count 2.99 pro-wrestling bar in Osaka, shown in full, uncropped, so you can see him standing there. Ben chose it.
+- Under the About the author text, a row of three square photos in media/author: the crouching launch portrait in black and white, Ben and his wife on the train in Japan, and the family under the torii gates.
