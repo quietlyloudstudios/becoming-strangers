@@ -66,8 +66,10 @@ img{max-width:100%;height:auto;display:block}
 .studio nav{display:flex;gap:1.4rem;align-items:center}
 .studio .home{display:flex;align-items:center;gap:.6rem}
 .studio .home img{height:22px;width:auto}
+.studio a.cta{background:var(--ember);color:var(--night);border-radius:999px;padding:.55rem 1rem;transition:background .25s}
+.studio a.cta:hover{background:var(--ember-soft);color:var(--night)}
 @media (max-width:860px){.studio nav a:not(.cta){display:none}}
-@media (max-width:420px){.studio .wrap{letter-spacing:.12em;font-size:.7rem}.studio nav{gap:.7rem}.snd span{display:none}.snd{padding:.45rem .6rem}}
+@media (max-width:420px){.studio .wrap{letter-spacing:.12em;font-size:.7rem}.studio nav{gap:.7rem}.studio a.cta{padding:.5rem .75rem}.snd span{display:none}.snd{padding:.45rem .6rem}}
 
 /* hero */
 .hero{min-height:min(calc(100svh - 48px),860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding:clamp(2rem,6vh,5rem) 0}
