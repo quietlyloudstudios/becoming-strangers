@@ -421,8 +421,8 @@ const CONFIG = {
   releaseLine: "Out now in paperback and ebook.",
   formats: [
     { name: "Paperback", meta: "6 × 9 in · 370 pages", isbn: "978-0-473-80321-6", link: "https://www.lulu.com/shop/benjamin-ruegg/becoming-strangers/paperback/product-84gym7e.html", label: "Buy on Lulu" },
-    { name: "EPUB",      meta: "Apple Books, Kobo, Google Play", isbn: "978-0-473-80322-3", link: "https://www.lulu.com/shop/benjamin-alan-ruegg/becoming-strangers/ebook/product-yv4gqn6.html", label: "Buy the ebook" },
-    { name: "Kindle",    meta: "Amazon Kindle", isbn: "978-0-473-80323-0", link: "", label: "Buy on Kindle" }
+    { name: "EPUB",      meta: "Reads on phones, tablets, computers and most e-readers, in apps like Apple Books, Google Play Books and Kobo", isbn: "978-0-473-80322-3", link: "https://www.lulu.com/shop/benjamin-alan-ruegg/becoming-strangers/ebook/product-yv4gqn6.html", label: "Buy the ebook" },
+    { name: "Other stores", meta: "Coming soon to Amazon Kindle, Kobo, Google Play Books, Apple Books and more", isbn: "", link: "", label: "Buy on Kindle" }   // Kindle ISBN 978-0-473-80323-0
   ],
   flats: {
     released: "Out now",
@@ -459,7 +459,7 @@ $("#formats").innerHTML = CONFIG.formats.map(f => `
     <p class="meta">${esc(f.meta)}</p>
     ${f.link ? `<a class="btn primary" href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.label)}</a>`
              : `<span class="btn soon" aria-disabled="true">Coming soon</span>`}
-    <span class="isbn">ISBN ${esc(f.isbn)}</span>
+    <span class="isbn">${f.isbn ? "ISBN " + esc(f.isbn) : "&nbsp;"}</span>
   </div>`).join("");
 
 $("#socials").innerHTML = CONFIG.socials.filter(s=>s.link).map(s => `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
