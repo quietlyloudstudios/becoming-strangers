@@ -141,7 +141,11 @@ section{padding:clamp(4rem,10vh,7rem) 0;border-top:1px solid var(--line)}
 .author-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,2vw,1.4rem);margin-top:clamp(2rem,5vw,3.5rem)}
 .author-more figure{margin:0;padding:clamp(5px,.8vw,10px);background:#0c0b0a;border:1px solid rgba(243,234,216,.12);box-shadow:0 24px 50px -22px rgba(0,0,0,.9)}
 .author-more img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:0;filter:saturate(.9)}
-@media (max-width:640px){.author .grid{grid-template-columns:1fr}.author img{max-width:240px}}
+.author figcaption{margin-top:.7rem;font:italic 500 1.02rem/1.4 var(--display);color:var(--cream-dim)}
+.author-more figcaption{padding:0 .2rem .2rem}
+.author-main{margin:0}
+@media (max-width:640px){.author-more{grid-template-columns:1fr;max-width:22rem}}
+@media (max-width:640px){.author .grid{grid-template-columns:1fr}.author-main{max-width:240px}}
 
 
 
@@ -322,7 +326,7 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
   <section id="author" class="author">
     <div class="wrap reveal">
       <div class="grid noimg" id="authorGrid">
-        <img id="authorImg" alt="Benjamin Alan Ruegg holding a wrestling title belt at the Count 2.99 pro-wrestling bar in Osaka" width="720" height="1280" hidden>
+        <figure class="author-main" id="authorFig" hidden><img id="authorImg" alt="Benjamin Alan Ruegg holding a wrestling title belt at the Count 2.99 pro-wrestling bar in Osaka" width="720" height="1280"><figcaption>Count 2.99, Osaka, after a trip down the river.</figcaption></figure>
         <div class="narrow" style="margin:0">
           <p class="label" style="text-align:left">About the author</p>
           <h2>Benjamin Alan Ruegg</h2>
@@ -334,9 +338,9 @@ body.sample .sample-note{display:block;position:fixed;right:1rem;bottom:1rem;z-i
         </div>
       </div>
       <div class="author-more">
-        <figure><img src="media/author/portrait.jpg" width="700" height="700" alt="Black and white photo of Ben crouching in a dark jacket against a plain background." loading="lazy"></figure>
-        <figure><img src="media/author/train.jpg" width="700" height="700" alt="Ben and his wife smiling on a train in Japan." loading="lazy"></figure>
-        <figure><img src="media/author/family.jpg" width="700" height="700" alt="Ben with his wife and daughters under a tunnel of orange torii gates in Japan." loading="lazy"></figure>
+        <figure><img src="media/author/portrait.jpg" width="700" height="700" alt="Black and white photo of Ben crouching in a dark jacket against a plain background." loading="lazy"><figcaption>From the <em>This Chaotic Sea</em> launch poster.</figcaption></figure>
+        <figure><img src="media/author/train.jpg" width="700" height="700" alt="Ben and his wife smiling on a train in Japan." loading="lazy"><figcaption>With his wife, on the train in Japan.</figcaption></figure>
+        <figure><img src="media/author/family.jpg" width="700" height="700" alt="Ben with his wife and daughters under a tunnel of orange torii gates in Japan." loading="lazy"><figcaption>With his wife and their daughters, Natalie and Charlotte, under the torii gates.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -474,7 +478,7 @@ $("#formats").innerHTML = CONFIG.formats.map(f => `
 
 $("#socials").innerHTML = CONFIG.socials.filter(s=>s.link).map(s => `<a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("");
 
-if (CONFIG.authorPhoto) { const i=$("#authorImg"); i.src=CONFIG.authorPhoto; i.hidden=false; $("#authorGrid").classList.remove("noimg"); }
+if (CONFIG.authorPhoto) { const i=$("#authorImg"); i.src=CONFIG.authorPhoto; $("#authorFig").hidden=false; $("#authorGrid").classList.remove("noimg"); }
 
 if (CONFIG.formEndpoint) {
   $("#signup").hidden = false;
