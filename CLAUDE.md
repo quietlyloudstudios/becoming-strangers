@@ -8,7 +8,7 @@
 - The header/footer link back to the Quietly Loud Studios landing page. When styling, match that site's header and footer.
 - Ben's working rule: show proposed changes as numbered WAS/NOW items and wait for "lock" before changing book text.
 - The "About the book" section has seven single letters in <i> tags (styled as a faint warm tint, not italic) that spell LEITNER. It is deliberate and hidden: keep them, and never remove or "fix" them.
-- Listen section: The Flats (single, out Fri 18 Dec 2026). Streaming links go in CONFIG.flats; other music in CONFIG.music.
+- Listen section: The Flats (single, released Fri 18 Dec 2026, shown as "Out now"). Streaming links go in CONFIG.flats; other music in CONFIG.music.
 - "Also by Ben" (This Chaotic Sea): cover, plain track listing (no "Start here"), Spotify/Apple Music/YouTube Music/Instagram buttons, the Muzic.NZ review quote and link, and a link to benruegg.quietlyloudstudios.com. Channeled is linked only from the footer's "See also" logos (Channeled and Ben Ruegg), bottom centre.
 - The Flats blurb is locked: "A song from inside the story: where Theo and Cara find each other, and more than they came looking for." Never mention Nora (not announced yet) and never state God.
 - `moments.html` is the "Moments" page: photos from Ben's life, linked from the About the author section. Captions stay plain and factual, never explaining how a photo ties to the book. Don't publish photos showing other people, students or magazine covers without Ben's OK. Photos live in media/moments, resized and with metadata stripped.
